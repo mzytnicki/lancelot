@@ -32,6 +32,17 @@ func _on_body_entered(body: Node2D) -> void:
 		await get_tree().create_timer(0.5).timeout
 		_lancelot.start_interaction()
 		_dialogue_box.start_dialogue(DialogueLine.make_lines(
+			"", [
+				"[i]Vous allez démarrer un dialogue.[/i]",
+				"[i]Vos interactions vont avoir une influence sur vos caractéristiques, indiquées en haut à gauche.[/i]",
+				"[i]La prouesse est représentée par l'épée.[/i]",
+				"[i]L'amour est représenté par le cœur.[/i]",
+				"[i]Le courage est représenté par la couronne.[/i]",
+				"[i]Aucune ne doit tomber à zéro, sans quoi votre personnage perdra ![/i]"
+			]
+		))
+		await _dialogue_box.dialogue_finished
+		_dialogue_box.start_dialogue(DialogueLine.make_lines(
 			"Le Chevalier", [
 				"Keu, que vous est-il arrivé ?",
 			]

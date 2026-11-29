@@ -19,7 +19,7 @@ func _ready() -> void:
 
 	_lancelot.start_interaction()
 	_dialogue_box.start_dialogue_lines(
-		"", [ "Utilisez les flèches pour déplacer le chevalier.", ]
+		"", [ "[i]Utilisez les flèches pour déplacer le chevalier.[/i]", ]
 	)
 	await _dialogue_box.dialogue_finished
 	_lancelot.end_interaction()
