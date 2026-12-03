@@ -11,8 +11,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ydyd3")
 
-[node name="CreditsLabel" type="Label" parent="." unique_id=1753075036]
+[node name="OldLabel" type="Label" parent="." unique_id=1753075036]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+horizontal_alignment = 1
+
+[node name="CreditsLabel" type="RichTextLabel" parent="." unique_id=1133517737]
+layout_mode = 0
+offset_right = 636.0
+offset_bottom = 1366.0
+bbcode_enabled = true
 horizontal_alignment = 1

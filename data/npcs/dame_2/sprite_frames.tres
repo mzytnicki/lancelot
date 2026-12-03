@@ -275,6 +275,32 @@ animations = [{
 "texture": SubResource("AtlasTexture_ism88")
 }],
 "loop": 0,
+"name": &"surprise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8onv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5d4p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i230r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umaxn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vt0nn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4mpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ism88")
+}],
+"loop": 0,
 "name": &"surprised_down",
 "speed": 5.0
 }, {

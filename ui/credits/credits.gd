@@ -1,17 +1,15 @@
 extends Control
 ## Scrolling credits.
 
-@onready var _credits_label: Label = $CreditsLabel
+@onready var _credits_label: RichTextLabel = $CreditsLabel
 
 
 func _ready() -> void:
-	_credits_label.text = "CRYSTAL SAGA\n\n"
-	_credits_label.text += "Created with Godot Engine\n\n"
-	_credits_label.text += "Game Design & Programming\nYour Name\n\n"
-	_credits_label.text += "Art Assets\nNikoichu\nbluecarrot16\nJaidynReiman\nBenjamin K. Smith (BenCreating)\nEvert\nEliza Wyatt (ElizaWy)\nTheraHedwig\nMuffinElZangano\nDurrani\nJohannes Sjölund (wulax)\nStephen Challener (Redshrike)\nCasper Nilsson\nDaniel Eddeland\nJohann Charlot\nSkyler Robert Colladay\nLanea Zimmerman\nStephen Challener\nCharles Sanchez\nManuel Riecke\nDaniel Armstrong\nWilliam Thompson\n"
-	_credits_label.text += "Music\n[Your source]\n\n"
-	_credits_label.text += "Built following the JRPG in Godot tutorial\n\n"
-	_credits_label.text += "Thank you for playing!"
+	_credits_label.text = "[b][i]Le Chevalier de la Charrette[/i][/b]\n\n"
+	_credits_label.text += "Créé avec Godot Engine, avec le tutorial JRPG.\n\n"
+	_credits_label.text += "[b]Éléments graphiques[/b]\nNikoichu\nbluecarrot16\nJaidynReiman\nBenjamin K. Smith (BenCreating)\nEvert\nEliza Wyatt (ElizaWy)\nTheraHedwig\nMuffinElZangano\nDurrani\nJohannes Sjölund (wulax)\nStephen Challener (Redshrike)\nCasper Nilsson\nDaniel Eddeland\nJohann Charlot\nSkyler Robert Colladay\nLanea Zimmerman\nStephen Challener\nCharles Sanchez\nManuel Riecke\nDaniel Armstrong\nWilliam Thompson\n\n"
+	_credits_label.text += "[b]Musique[/b]\nFoxSynergy\n\n\n\n\n"
+	_credits_label.text += "[b]Merci d'avoir joué ![/b]"
 
 	_credits_label.position.y = get_viewport_rect().size.y
 

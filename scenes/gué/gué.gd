@@ -11,6 +11,7 @@ extends Node2D
 @onready var _sword:          NPC                = $Sword
 @onready var _guardian:       NPC                = $Guardian
 @onready var _dame_cross:     NPC                = $DameCrossroad
+@onready var _dame_area:      Area2D             = $DameArea
 @onready var _parallax:       ParallaxBackground = $Parallax
 @onready var _guenievre:      Sprite2D           = $GuenievreFace
 @onready var _dialogue_box:  CanvasLayer         = $DialogueBox
@@ -25,8 +26,21 @@ static var _awake: bool = false
 static var _after_battle: bool = false
 
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_M:
+		if _after_battle:
+			SceneManager.change_scene("res://ui/credits/credits.tscn")
+		elif _awake:
+			_after_battle = true
+			SceneManager.change_scene("res://scenes/gué/gué.tscn", "wakeup")
+		else:
+			_awake = true
+			SceneManager.change_scene("res://scenes/gué/gué.tscn", "wakeup")
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	_dame_area.body_entered.connect(_on_dame_area_enter)
 	if _after_battle:
 		after_battle()
 	elif not _awake:
@@ -93,7 +107,10 @@ func after_battle() -> void:
 	_lancelot.start_interaction()
 	await get_tree().create_timer(2).timeout
 	_dame_cross.visible = true
-	_dame_cross.go_to("right", 50, true)
+	_dame_cross.play_animation("idle_down", true)
+	await get_tree().create_timer(1).timeout
+	_dame_cross.go_to("right", 70, true)
+	await get_tree().create_timer(1).timeout
 	_dialogue_box.start_dialogue(DialogueLine.make_lines(
 		"La Demoiselle", [
 			"Sire, épargnez le gardien, je vous en prie.",
@@ -117,9 +134,23 @@ func after_battle() -> void:
 	if choice == 0:
 		_lancelot.modify_data("courtoisie", 40, false)
 		_dame_cross.surprise()
+		await get_tree().create_timer(1).timeout
+		_lancelot.attack_animation("right")
+		await get_tree().create_timer(3).timeout
+		_lancelot.face_direction("right")
+		_dame_cross.visible = false
+		_guardian.visible   = false
 	else:
 		_lancelot.modify_data("courtoisie", 20, true)
-
+		_dame_cross.go_to("left", 50, true)
+		_guardian.go_to("right", 50, true)
+		await get_tree().create_timer(0.5).timeout
+		_dame_cross.go_to("down", 300, true)
+		_guardian.go_to("right", 300, true)
+		await get_tree().create_timer(3).timeout
+		_dame_cross.visible = false
+		_guardian.visible   = false
+		_lancelot.face_direction("right")
 
 
 func _on_command_area_1_enter(body: Node2D) -> void:
@@ -156,3 +187,17 @@ func _on_attack_area_enter(body: Node2D) -> void:
 		_sword.visible = false
 		_awake = true
 		SceneManager.change_scene("res://scenes/gué/gué.tscn", "wakeup")
+
+
+func _on_dame_area_enter(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		_lancelot.start_interaction()
+		_dialogue_box.start_dialogue_lines(
+			"", [
+				"[i]Vous voilà presque arrivés au millième vers du [/i] Chevalier de la Charette.",
+				"[i]Qu'avez-vous retenu ? Qu'avez-vous compris des enjeux du roman ? Qu'imaginez-vous pour la suite ? Répondez à ces trois questions en quelques lignes.[/i]",
+				]
+			, true
+		)
+		await _dialogue_box.dialogue_finished
+		SceneManager.change_scene("res://ui/credits/credits.tscn")

@@ -196,6 +196,15 @@ func getup_animation() -> void:
 	sprite.play("get_up")
 
 
+func attack_animation(direction: String) -> void:
+	set_disabled(true)
+	var anim_name: String = "attack_" + direction
+	if sprite.sprite_frames.has_animation(anim_name):
+		sprite.play(anim_name)
+	else:
+		push_error("Missing animation ", anim_name)
+
+
 func _spawn_damage_number(type: String, diff: int) -> void:
 	if diff == 0:
 		return
