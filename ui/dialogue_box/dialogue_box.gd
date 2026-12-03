@@ -40,13 +40,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			_advance()
 
 
-func start_dialogue_lines(speaker: String, texts: Array) -> void:
-	start_dialogue(DialogueLine.make_lines(speaker, texts))
+func start_dialogue_lines(speaker: String, texts: Array, instructions: bool = false) -> void:
+	start_dialogue(DialogueLine.make_lines(speaker, texts), instructions)
 
 
-func start_dialogue(lines: Array[DialogueLine]) -> void:
+func start_dialogue(lines: Array[DialogueLine], instructions: bool = false) -> void:
 	if lines.is_empty():
 		return
+	
+	var styleBox: StyleBoxFlat
+	if instructions:
+		styleBox = _panel.get_theme_stylebox("panel").duplicate()
+		styleBox.set("bg_color", Color("black"))
+		_panel.add_theme_stylebox_override("panel", styleBox)
+	else:
+		styleBox = _panel.get_theme_stylebox("panel").duplicate()
+		styleBox.set("bg_color", Color(0.46, 0.46, 0.66, 1.0))
+		_panel.add_theme_stylebox_override("panel", styleBox)
 
 	_lines = lines.duplicate(true)
 	_current_line_index = 0
