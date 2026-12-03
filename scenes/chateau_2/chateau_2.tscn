@@ -11,7 +11,6 @@
 [ext_resource type="Resource" uid="uid://cgjawe3f63c11" path="res://data/npcs/dame_1/dame_1.tres" id="6_1cybi"]
 [ext_resource type="Resource" uid="uid://i0tchojm3mt6" path="res://data/npcs/dame_2/dame_2.tres" id="6_qfggq"]
 [ext_resource type="Resource" uid="uid://jt0ih28qpsr3" path="res://data/npcs/gauvain_noarmor/gauvain_noarmor.tres" id="8_sq00w"]
-[ext_resource type="Script" uid="uid://cmix35m4fubfv" path="res://scenes/chateau_2/bed_area.gd" id="11_0idmh"]
 [ext_resource type="Resource" uid="uid://dr5iuif7abh4u" path="res://data/npcs/sword/sword.tres" id="11_icina"]
 [ext_resource type="PackedScene" uid="uid://cncoy3nnni1cp" path="res://ui/dialogue_box/dialogue_box.tscn" id="11_sq00w"]
 [ext_resource type="PackedScene" uid="uid://5wkehcwm8ltw" path="res://ui/bars/bars.tscn" id="12_7rdeo"]
@@ -96,7 +95,6 @@ npc_data = ExtResource("11_icina")
 speed = 200.0
 
 [node name="BedArea" type="Area2D" parent="." unique_id=1675826746]
-script = ExtResource("11_0idmh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BedArea" unique_id=1025978817]
 position = Vector2(318, 285)

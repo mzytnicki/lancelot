@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://ma28y4vbvt8w" path="res://data/npcs/knight_1/knight_1.png" id="1_0a8ea"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_p576u"]
+atlas = ExtResource("1_0a8ea")
+region = Rect2(0, 192, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_xym6j"]
 atlas = ExtResource("1_0a8ea")
 region = Rect2(0, 4352, 128, 128)
@@ -62,13 +66,13 @@ region = Rect2(0, 128, 64, 64)
 atlas = ExtResource("1_0a8ea")
 region = Rect2(0, 64, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p576u"]
-atlas = ExtResource("1_0a8ea")
-region = Rect2(0, 192, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ahln"]
 atlas = ExtResource("1_0a8ea")
 region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnc5x"]
+atlas = ExtResource("1_0a8ea")
+region = Rect2(192, 1280, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0a8ea"]
 atlas = ExtResource("1_0a8ea")
@@ -124,6 +128,14 @@ region = Rect2(1536, 4096, 128, 128)
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p576u")
+}],
+"loop": 1,
+"name": &"_",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xym6j")
@@ -198,6 +210,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnc5x")
+}],
+"loop": 1,
+"name": &"kneel",
 "speed": 5.0
 }, {
 "frames": [{

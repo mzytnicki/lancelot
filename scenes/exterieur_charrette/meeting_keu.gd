@@ -40,7 +40,7 @@ func _on_body_entered(body: Node2D) -> void:
 				"[i]Le courtoisie est représentée par la couronne.[/i]",
 				"[i]Aucune ne doit tomber à zéro, sans quoi votre personnage perdra ![/i]"
 			]
-		))
+		), true)
 		await _dialogue_box.dialogue_finished
 		_dialogue_box.start_dialogue(DialogueLine.make_lines(
 			"Le Chevalier", [

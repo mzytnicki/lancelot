@@ -10,4 +10,5 @@ display_name = "Gardien"
 animation = ExtResource("1_j1ppr")
 attack = 10
 defense = 5
+prouesse_reward = 20
 metadata/_custom_type_script = "uid://do4h44doe7x7e"

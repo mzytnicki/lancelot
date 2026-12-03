@@ -11,14 +11,22 @@ extends Node2D
 @onready var _night_rect:    CanvasLayer     = $Night
 @onready var _window_area_1: Area2D          = $WindowArea_1
 @onready var _window_area_2: Area2D          = $WindowArea_2
+@onready var _bed_area:      Area2D          = $BedArea
 @onready var _door_area:     Area2D          = $DoorArea
+@onready var _before_bed:    Marker2D         = $BeforeBed
+@onready var _between_beds:  Marker2D        = $BetweenBeds
+@onready var _big_bed:       Marker2D        = $BigBed
+@onready var _small_bed:     Marker2D        = $SmallBed
 @onready var _window_mark_1: Marker2D        = $Window_1
 @onready var _window_mark_2: Marker2D        = $Window_2
 @onready var _dame_1_enter:  Marker2D        = $Dame_1_enter
 @onready var _door:          Node2D          = $YSortGroup/ArchedDoor
 
 
+
+
 static var _scene_number: int = 0
+static var _small_bed_chosen : bool = false
 
 var _dame_thanked : bool = false
 
@@ -35,8 +43,6 @@ func _input(event: InputEvent) -> void:
 			SceneManager.change_scene("res://scenes/exterieur_dame/exterieur_dame.tscn")
 
 
-
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for npc in get_tree().get_nodes_in_group("npcs"):
@@ -44,13 +50,18 @@ func _ready() -> void:
 
 	_window_area_1.body_entered.connect(_on_window_enter.bind(_window_mark_1.global_position))
 	_window_area_2.body_entered.connect(_on_window_enter.bind(_window_mark_2.global_position))
+	_bed_area.body_entered.connect(_on_bedroom_enter)
 	_door_area.body_entered.connect(_on_door_enter)
 
 	match _scene_number:
 		0:
 			_entry_scene()
 		1:
-			_night_scene()
+			if _small_bed_chosen:
+				_window_scene()
+				_scene_number += 1
+			else:
+				_night_scene()
 		2:
 			_window_scene()
 		3:
@@ -225,6 +236,63 @@ func _on_npc_interacted(npc: NPC) -> void:
 		await get_tree().create_timer(1).timeout
 		_lancelot.end_interaction()
 		_dame_thanked = true
+
+
+func _on_bedroom_enter(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		_lancelot.start_interaction()
+		await get_tree().create_timer(1).timeout
+		_lancelot.go_to_point(_before_bed.global_position)
+		await _lancelot.target_reached
+		_lancelot.start_interaction()
+		_dialogue_box.start_dialogue_lines(
+			"Le Chevalier", [
+				"Quel est ce lit, plus beau que les autres ? Il est digne d'un roi.",
+			]
+		)
+		await _dialogue_box.dialogue_finished
+		_dame_1.go_to("up", 250, true)
+		await get_tree().create_timer(1.5).timeout
+		_lancelot.face_direction("down")
+		_lancelot.start_interaction()
+		var lines := DialogueLine.make_lines(
+			"La Demoiselle", [
+				"Il est interdit à tout homme qui n'aurait pas mérité de s'y étendre.",
+				"Il ne peut être occupé que par un chevalier valeureux.",
+				"Vous, qui êtes monté dans la charrette, vous pouvez moins que quiconque y prétendre."
+			]
+		)
+		lines[2].choices = ["Dame, je respecte votre décision et choisis un lit plus humble.",
+			"C'est ce qu'on verra !"]
+		_dialogue_box.start_dialogue(lines)
+		var choice: int = await _dialogue_box.choice_made
+		var marker: Marker2D
+		var marker_string: String
+		match choice:
+			0:
+				_lancelot.modify_data("courtoisie", 10, true)
+				await get_tree().create_timer(1).timeout
+				_lancelot.modify_data("prouesse", 10, false)
+				marker = _small_bed
+				marker_string = "SmallBed"
+				_small_bed_chosen = true
+			1:
+				_lancelot.modify_data("courtoisie", 10, false)
+				marker = _big_bed
+				marker_string = "BigBed"
+			_:
+				push_error("Cannot understand answer ", choice)
+		await get_tree().create_timer(2).timeout
+		_lancelot.go_to_point(_between_beds.global_position)
+		await _lancelot.target_reached
+		_lancelot.go_to_point(marker.global_position)
+		await _lancelot.target_reached
+		_lancelot.start_interaction()
+		await get_tree().create_timer(0.5).timeout
+		_lancelot.face_direction("down")
+		_lancelot.start_interaction()
+		await get_tree().create_timer(1).timeout
+		SceneManager.change_scene("res://scenes/chateau_2/chateau_2.tscn", marker_string)
 
 
 func _on_door_enter(body: Node2D) -> void:

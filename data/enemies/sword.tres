@@ -8,4 +8,5 @@ script = ExtResource("1_dlhp1")
 id = "sword"
 display_name = "Lance Enflammée"
 animation = ExtResource("1_d2kr8")
+prouesse_reward = 20
 metadata/_custom_type_script = "uid://do4h44doe7x7e"

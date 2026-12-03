@@ -10,6 +10,7 @@ extends Node2D
 @onready var _command_3:      RichTextLabel      = $Command3
 @onready var _sword:          NPC                = $Sword
 @onready var _guardian:       NPC                = $Guardian
+@onready var _dame_cross:     NPC                = $DameCrossroad
 @onready var _parallax:       ParallaxBackground = $Parallax
 @onready var _guenievre:      Sprite2D           = $GuenievreFace
 @onready var _dialogue_box:  CanvasLayer         = $DialogueBox
@@ -80,10 +81,45 @@ func wakeup() -> void:
 	guardian_data = load("res://data/enemies/guardian.tres")
 	var enemy_data: BattlerData = BattlerData.from_enemy(guardian_data)
 
+	_after_battle = true
 	SceneManager.start_battle([hero_data], [enemy_data])
 
 func after_battle() -> void:
-	pass
+	_lancelot.face_direction("left")
+	_parallax.visible = false
+	_guenievre.visible = false
+	_guardian.visible = true
+	_guardian.play_animation("kneel", true)
+	_lancelot.start_interaction()
+	await get_tree().create_timer(2).timeout
+	_dame_cross.visible = true
+	_dame_cross.go_to("right", 50, true)
+	_dialogue_box.start_dialogue(DialogueLine.make_lines(
+		"La Demoiselle", [
+			"Sire, épargnez le gardien, je vous en prie.",
+		]
+	))
+	await _dialogue_box.dialogue_finished
+	_dialogue_box.start_dialogue(DialogueLine.make_lines(
+		"Le Chevalier", [
+			"Impossible ! Je dois affacer avec sa mort la honte d'être tombé dans la rivière !",
+		]
+	))
+	var lines := DialogueLine.make_lines(
+		"La Demoiselle", [
+				"Grâce, au nom de Dieu !",
+			]
+		)
+	lines[0].choices = ["Dame, mon honneur me contraint de le refuser.",
+		"Je devine qui vous êtes. Je vous accorde la liberté de cet homme."]
+	_dialogue_box.start_dialogue(lines)
+	var choice : int = await _dialogue_box.choice_made
+	if choice == 0:
+		_lancelot.modify_data("courtoisie", 40, false)
+		_dame_cross.surprise()
+	else:
+		_lancelot.modify_data("courtoisie", 20, true)
+
 
 
 func _on_command_area_1_enter(body: Node2D) -> void:
