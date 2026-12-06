@@ -28,7 +28,7 @@ grow_vertical = 2
 [node name="GameOverLabel" type="Label" parent="VBox" unique_id=1975208199]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Game Over"
+text = "Vous avez perdu !"
 
 [node name="Spacer" type="Control" parent="VBox" unique_id=1197757633]
 custom_minimum_size = Vector2(0, 20)
@@ -36,10 +36,10 @@ layout_mode = 2
 
 [node name="RetryButton" type="Button" parent="VBox" unique_id=1489401797]
 layout_mode = 2
-text = "Load last save"
+text = "Charger la dernière sauvegarde"
 
 [node name="TitleButton" type="Button" parent="VBox" unique_id=357826123]
 layout_mode = 2
-text = "Return to Title"
+text = "Revenir au début"
 
 [node name="default" type="Marker2D" parent="." unique_id=1884824750 groups=["spawn_points"]]
