@@ -88,7 +88,7 @@ func wakeup() -> void:
 	await _dialogue_box.dialogue_finished
 
 	var hero_data := BattlerData.new()
-	hero_data.character_data = load("res://data/characters/lancelot.tres")
+	hero_data.character_data = PartyManager.get_member_by_id("lancelot")
 	hero_data.is_player_controlled = true
 
 	var guardian_data := EnemyData.new()

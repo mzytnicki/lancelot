@@ -83,7 +83,7 @@ func _night_scene():
 	await get_tree().create_timer(1).timeout
 
 	var hero_data := BattlerData.new()
-	hero_data.character_data = load("res://data/characters/lancelot.tres")
+	hero_data.character_data = PartyManager.get_member_by_id("lancelot")
 	hero_data.is_player_controlled = true
 
 	var sword_data := EnemyData.new()
