@@ -21,13 +21,13 @@ layout_mode = 2
 layout_mode = 2
 text = "Attaque"
 
-[node name="MagicButton" type="Button" parent="MarginContainer/ActionList" unique_id=139429258]
-layout_mode = 2
-text = "Magie"
-
 [node name="DefendButton" type="Button" parent="MarginContainer/ActionList" unique_id=715163799]
 layout_mode = 2
 text = "Defense"
+
+[node name="MagicButton" type="Button" parent="MarginContainer/ActionList" unique_id=139429258]
+layout_mode = 2
+text = "Magie"
 
 [node name="ItemButton" type="Button" parent="MarginContainer/ActionList" unique_id=2113284857]
 layout_mode = 2

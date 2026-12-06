@@ -13,6 +13,8 @@ signal action_chosen(action: String)
 func _ready() -> void:
 	_attack_btn.pressed.connect(func() -> void: action_chosen.emit("attack"))
 	_magic_btn.disabled = true
+	_item_btn.disabled = true
+	_flee_btn.disabled = true	
 	_magic_btn.tooltip_text = "Magic is a future extension."
 	_defend_btn.pressed.connect(func() -> void: action_chosen.emit("defend"))
 	_item_btn.pressed.connect(func() -> void: action_chosen.emit("item"))
