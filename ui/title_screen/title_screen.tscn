@@ -52,7 +52,14 @@ text = "Continuer"
 layout_mode = 2
 text = "Paramètres"
 
-[node name="VersionLabel" type="Label" parent="MenuContainer" unique_id=1257884907]
+[node name="NoticeLabel" type="Label" parent="MenuContainer" unique_id=1257884907]
+layout_mode = 2
+text = "Appuyez sur \"Entrée\"
+pour commencer.
+(Jouez avec un clavier.)"
+horizontal_alignment = 1
+
+[node name="VersionLabel" type="Label" parent="MenuContainer" unique_id=1035243017]
 layout_mode = 2
 text = "v1.0"
 
